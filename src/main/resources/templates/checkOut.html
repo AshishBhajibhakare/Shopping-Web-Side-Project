@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AB_Shopping_Mall</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Custom Navbar Styling */
+        .navbar {
+            background-color: #343a40;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #adb5bd !important;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #f8f9fa !important;
+        }
+
+        /* Hero Section Styling */
+        .hero {
+            height: 40vh;
+            background-color: #6c757d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-top: 15px;
+        }
+
+        .btn-hero {
+            margin-top: 25px;
+            padding: 10px 25px;
+            font-size: 1.2rem;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-hero:hover {
+            background-color: #0056b3;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section h2 {
+            color: #343a40;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .section p {
+            color: #6c757d;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+
+        .card-custom {
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.9);
+            transition: transform 0.3s ease, box-shadow 0.9s ease;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer Styling */
+        .footer {
+            background-color: #343a40;
+            color: #adb5bd;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .footer a {
+            color: #f8f9fa;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+       .b {
+   			 border: 3px solid #3498db; 
+   			 border-radius: 10px;      
+  		     border-top-width: 5px;   
+    		 border-bottom-color: red; 
+ 		     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3); 
+             width: 250px;
+   			 height: 800px;
+  		     margin-left: 20px;
+  		      overflow-y: auto; /* Adds vertical scrollbar when content overflows */
+            overflow-x: hidden; /* Hides horizontal scrollbar */
+  		     
+	}
+	
+	
+	.d{
+  		  width: 735px;
+  		  height: 200px;
+   		  margin-left: 1px;
+}
+	.btn{
+		width: 150px;
+	}
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+    <a class="navbar-brand " href="admin"><i class="text-danger h2">AB</i>_<i class="text-warning h5">Shopping</i>_<i class="text-success h6">Mall</i></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#home"  th:href="@{/home}">Home</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#shop" th:href="@{/shop}">Shop</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#login" th:href="@{/login}">Login</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#logout" th:href="@{/logout}">Logout</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#card" th:href="@{/cart}" >Cart</a>
+                    </li>
+                    <li class="nav-item active ">
+                    	<a><span class="nav-link text-white " th:text="${cartCount}">0</span></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero" id="home">
+        <div>
+            <h1>Welcome to AB_Shopping_Mall</h1>
+            <p>That you want. That all available in our Mall </p>
+            <button class="btn btn-hero">Get Started</button>
+        </div>
+    </div>
+
+		<div class="container">
+			<section class="mt-5 mb-4">
+				<div class="row">
+					<div class="col-lg-8 mb-4">
+						<div class="card wish-list pb-1">
+							<div class="card-body">
+								<h4 class="mb-2"> Billing details</h4>
+								
+								<form th:action="@{/checkout/Save}" th:object="${checkout}">
+								 
+								 <div class="col-lg-6">
+									<div class="md-form md-outline mb-0-lg-4">
+										 <input type="hidden" name="id" th:field="*{id}">
+                                   </div>
+								</div>
+									
+								<div class="col-lg-6">
+									<div class="md-form md-outline mb-0-lg-4">
+										<lable for="firstName"> First Name:-</lable>
+										<input type="text" id="firstname" name="firstname"  th:field="*{firstname}" required class="form-comtrol mb-0 mb-lg-2">
+										</div>
+									</div>
+								
+								<div class="col-lg-6">
+									<div class="md-form md-outline mb-0-lg-4">
+										<lable for="lastName"> Last Name:-</lable>
+										<input type="text" id="lastname" name="lastname"  th:field="*{lastname}" required class="form-comtrol mb-0 mb-lg-2">
+									</div>
+								</div>
+								
+								<div class="f-flex-wrap">
+									<div class="select-outline position-relative w-100">
+										<lable>Country - <strong >INDIA</strong></lable>
+									</div>
+								</div>
+								
+								<div class="md-form md-outline mt-2">
+									<lable for="address1"> Address (Line 1):-</lable>
+									<input type="text" id="address1" name="address1"  th:field="*{address1}" required placeholder="House number and street namne" class="form-comtrol">
+								</div>
+								
+								<div class="md-form md-outline mt-2">
+									<lable for="address2"> Address (Line 2):-</lable>
+									<input type="text" id="address2" name="address2"  th:field="*{address2}" required  placeholder="Enter your Email Address" class="form-comtrol">
+								</div>
+								
+								<div class="md-form md-outline mt-3">
+									<lable for="postcode"> PostCode:-</lable>
+									<input type="text" id="postcode" name="postcode"  th:field="*{postcode}" maxlength="6" required  class="form-comtrol">
+								</div>
+								
+								<div class="md-form md-outline mt-3">
+									<lable for="city"> Town / City:-</lable>
+									<input type="text" id="city" name="city"  th:field="*{city}" required placeholder="Enter city name only" class="form-comtrol">
+								</div>
+								
+								<div class="md-form md-outline mt-2">
+									<lable for="phone"> Phone :-</lable>
+									<input type="number" id="phone" name="phone"  th:field="*{phone}" maxlength="10" minlength="10" required placeholder="Enter your phone number" class="form-comtrol">
+								</div>
+								
+								<div class="md-form md-outline mt-3">
+									<lable for="email"> Email Address :-</lable>
+									<input type="email" id="email" name="email" required placeholder="Enter city name only" class="form-comtrol">
+								</div>
+								
+								<div class="md-form md-outline mt-3">
+									<lable for="additionalinfo"> Additional Info:-</lable>
+									<textarea rows="4" cols="3" id="addinfo" name="addinfo"  th:field="*{addinfo}" class="md-textarea form-control"></textarea>
+								</div>
+								
+								<div class="md-form md-outline mt-3">
+									  <button type="submit" class="btn btn-primary mb-5">Submit</button>
+								</div>
+								
+							</form>
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-lg-4">
+						<div class="card mb-4">
+							<div class="card-body">
+								<h4 class="mb-3"> The total amount.</h4>
+								<ul class="list-group list-group-flush">
+									<li class="list-group-item d-flex justify-content-between aline-item-center border-0 px-0 pb-0" > Amount Payable
+										<span>₹ <span th:text="${total}"></span></span>
+									</li>
+									<li class="list-group-item d-flex justify-content-between aline-item-center px-0 " > Shipping
+										<span>Gratis</span>
+									</li>
+									<li class=" st-group list-group-item d-flex justify-content-between aline-item-center border-0 px-0 mb-3" > 
+										<div>
+											<strong> The total amount of</strong>
+											<strong>
+												<p class="mb-3">(including VAT)</p>
+											</strong>
+										</div>
+									<span><strong>₹<span class=th:text="${total}"></span></strong></span>
+									</li>
+								</ul>
+								<a th:href="@{/checkout}" h class="btn-primary btn-black waves-effect waves-light" >go to checkout</a>
+							</div>
+						</div>
+						
+						<div class="card mb-4">
+							<div class="card-body">
+								<a class="dark-grey-text d-flex justify-content-between" data-toggle="collapse" 
+								href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+								Add a decount cade(Optional)
+								<span><i class="fas fa-chevron-down pt-1"></i></span>
+								</a>
+								
+								<div class="collapes" id="collapseExample">
+									<div class="mt-3">
+										<div class="md-form md-curline mb-0">
+											<input type="text" id="discount-code" class="form-control font-weight-light" placeholder="Enter discount code">
+										</div>
+									</div>
+								</div>
+							</div>						
+						</div>
+			</div>
+			</div>
+		</section>
+	</div>	
+
+</body>
+</html>
